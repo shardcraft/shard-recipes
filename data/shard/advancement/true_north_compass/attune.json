@@ -4,36 +4,39 @@
     "used_on_lodestone": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": [
-                "minecraft:compass"
-              ],
-              "predicates": {
-                "minecraft:custom_data": {
-                  "shard_true_north_compass": true
-                },
-                "minecraft:custom_model_data": {
-                  "floats": [
-                    6120045
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:compass"
+                ],
+                "predicates": {
+                  "minecraft:custom_data": {
+                    "shard_true_north_compass": true
+                  },
+                  "minecraft:custom_model_data": {
+                    "floats": [
+                      6120045
+                    ]
+                  }
+                }
+              },
+              "type": "minecraft:match_tool"
+            },
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:lodestone"
                   ]
                 }
-              }
+              },
+              "type": "minecraft:location_check"
             }
-          },
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "minecraft:lodestone"
-                ]
-              }
-            }
-          }
-        ]
+          ]
+        }
       }
     }
   },

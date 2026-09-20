@@ -1,5 +1,4 @@
 {
-  "function": "minecraft:filtered",
   "item_filter": {
     "items": "minecraft:compass",
     "predicates": {
@@ -9,9 +8,10 @@
     }
   },
   "on_pass": {
-    "function": "minecraft:set_components",
     "components": {
       "!minecraft:lodestone_tracker": {}
-    }
-  }
+    },
+    "type": "minecraft:set_components"
+  },
+  "type": "minecraft:filtered"
 }
